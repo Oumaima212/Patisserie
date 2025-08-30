@@ -12,12 +12,17 @@ class Order extends Model
         'first_name',
         'last_name',
         'address',
+<<<<<<< HEAD
         'appartement',
         'postal_code',
         'city',
         'quantity',
         'color',
         'size',
+=======
+        'city',
+        'quantity',
+>>>>>>> dbd077b (first commit Patesserie)
         'total_price',
         'payment_method'
     ];

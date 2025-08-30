@@ -16,12 +16,17 @@ return new class extends Migration
             $table->string('last_name');
             $table->string('phone');
             $table->string('address');
+<<<<<<< HEAD
             $table->string('appartement')->nullable();
             $table->string('postal_code')->nullable();
             $table->string('city');
             $table->integer('quantity')->default(1);
             $table->string('color')->nullable(); // 🔹 couleur choisie
             $table->string('size')->nullable();  // 🔹 taille choisie
+=======
+            $table->string('city');
+            $table->integer('quantity')->default(1);
+>>>>>>> dbd077b (first commit Patesserie)
             $table->string('payment_method')->default('cash');
             $table->decimal('total_price', 10, 2);
 

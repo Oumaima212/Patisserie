@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 
+=======
+>>>>>>> dbd077b (first commit Patesserie)
     <form action="{{ route('contact.send') }}" method="POST" class="space-y-4">
         @csrf
         <div>
@@ -18,7 +21,11 @@
         </div>
         <div class="pt-3 text-center">
             <button type="submit"
+<<<<<<< HEAD
                     class="bg-blue-900 hover:bg-white hover:text-blue-900 text-white font-semibold py-2 px-10 sm:px-20 lg:px-40 rounded-lg shadow-md border border-transparent hover:border-blue-900 transition duration-300">
+=======
+                    class="bg-yellow-900 hover:bg-white hover:text-yellow-900 text-white font-semibold py-2 px-10 sm:px-20 lg:px-40 rounded-lg shadow-md border border-transparent hover:border-blue-900 transition duration-300">
+>>>>>>> dbd077b (first commit Patesserie)
                 Envoyer
             </button>
         </div>

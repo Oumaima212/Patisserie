@@ -74,7 +74,11 @@
                 {{-- Acheter uniquement les produits cochés --}}
                 <button
                     wire:click.prevent="goToCheckout"
+<<<<<<< HEAD
                     class="block text-center bg-blue-900 text-white px-4 py-0.5 rounded hover:bg-blue-600"
+=======
+                    class="block text-center bg-yellow-900 text-white px-4 py-0.5 rounded hover:bg-yellow-600"
+>>>>>>> dbd077b (first commit Patesserie)
                 >
                     Acheter maintenant
                 </button>
