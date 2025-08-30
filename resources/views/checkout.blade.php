@@ -1,69 +1,81 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="max-w-4xl mx-auto px-4 py-10">
+<div class="max-w-4xl mx-auto px-4 py-10">
 
-        <div class="flex items-center justify-center mb-8 space-x-4">
-            <!-- Panier -->
-            <div class="flex items-center space-x-2 text-blue-600">
-                <div class="w-9 h-9 rounded-full bg-blue-900 text-white flex items-center justify-center font-bold">1</div>
-                <span class="font-medium">Panier</span>
+    <!-- Étapes du panier -->
+    <div class="flex flex-col sm:flex-row items-center justify-center mb-8 sm:space-x-4 space-y-4 sm:space-y-0">
+        <!-- Panier -->
+        <div class="flex items-center space-x-2 text-blue-600">
+            <div class="w-9 h-9 rounded-full bg-blue-900 text-white flex items-center justify-center font-bold">1</div>
+            <span class="font-medium">Panier</span>
+        </div>
+        <div class="hidden sm:block w-8 h-1 bg-blue-300"></div>
+
+        <!-- Informations -->
+        <div class="flex items-center space-x-2 text-blue-600">
+            <div class="w-9 h-9 rounded-full bg-blue-900 text-white flex items-center justify-center font-bold">2</div>
+            <span class="font-medium">Informations</span>
+        </div>
+        <div class="hidden sm:block w-8 h-1 bg-blue-300"></div>
+
+        <!-- Terminé -->
+        <div class="flex items-center space-x-2 text-gray-400">
+            <div class="w-9 h-9 rounded-full bg-gray-300 text-white flex items-center justify-center font-bold">3</div>
+            <span class="font-medium">Commande terminée</span>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
+
+        <!-- Résumé de la commande -->
+        <div class="bg-gray-100 p-6 rounded-lg shadow">
+            <h2 class="text-xl font-semibold mb-4">🧾 Résumé de la commande</h2>
+
+            <div class="flex justify-between mb-2">
+                <div>
+                    <p class="font-medium">{{ $product->name }}</p>
+                    <p class="text-sm text-gray-500">Qté : {{ $quantity }}</p>
+                    <p class="text-sm text-gray-500">Couleur : {{ $color ?? 'Null' }}</p>
+                    <p class="text-sm text-gray-500">Taille : {{ $size ?? 'Null' }}</p>
+
+                </div>
+                <div class="text-right">
+                    <p class="font-semibold text-gray-300">{{ number_format($product->price, 2) }} Dhs</p>
+                </div>
             </div>
-            <div class="w-8 h-1 bg-blue-300"></div>
-            <!-- Informations -->
-            <div class="flex items-center space-x-2 text-blue-600">
-                <div class="w-9 h-9 rounded-full bg-blue-900 text-white flex items-center justify-center font-bold">2</div>
-                <span class="font-medium">Informations</span>
+
+            <hr class="my-4">
+
+        <div class="flex justify-between text-gray-600 mb-1">
+                <p>Sous-total</p>
+                <p>{{ number_format($product->price * $quantity, 2) }} Dhs</p>
             </div>
-            <div class="w-8 h-1 bg-blue-300"></div>
-            <!-- Terminé -->
-            <div class="flex items-center space-x-2 text-gray-400">
-                <div class="w-9 h-9 rounded-full bg-gray-300 text-white flex items-center justify-center font-bold">3</div>
-                <span class="font-medium">Commande terminée</span>
+            <div class="flex justify-between font-bold text-lg">
+                <p>Total</p>
+                <p>{{ number_format($product->price * $quantity, 2) }} Dhs</p>
             </div>
         </div>
 
 
-        <div class="grid md:grid-cols-2 gap-10">
+        <!-- Formulaire de commande -->
+   <form action="{{ route('order.store', $product->id) }}" method="POST">
+        @csrf
+        <input type="hidden" name="quantity" value="{{ $quantity }}">
+        <input type="hidden" name="color" value="{{ $color }}">
+        <input type="hidden" name="size" value="{{ $size }}">
 
-            <!-- Résumé de la commande -->
-            <div class="bg-gray-100 p-6 rounded-lg shadow">
-                <h2 class="text-xl font-semibold mb-4">🧾 Résumé de la commande</h2>
-                <div class="flex justify-between mb-2">
-                    <div>
-                        <p class="font-medium">Nom du produit</p>
-                        <p class="text-sm text-gray-500">Qté : 1</p>
-                    </div>
-                    <div class="text-right">
-                        <p class="font-semibold text-gray-300">xxx</p>
-                    </div>
-                </div>
-
-                <hr class="my-4">
-
-                <div class="flex justify-between text-gray-600 mb-1">
-                    <p>Sous-total</p>
-                    <p>0 Dhs</p>
-                </div>
-                <div class="flex justify-between font-bold text-lg">
-                    <p>Total</p>
-                    <p>0 Dhs</p>
-                </div>
-            </div>
-
-            <!-- form de commande -->
-            <form class="space-y-6 bg-white p-6 rounded-lg shadow" method="POST">
-                @csrf
                 <h2 class="text-xl font-semibold">📦 Informations de contact</h2>
                 <div>
                     <label class="block mb-1 font-medium">Numéro de téléphone *</label>
-                    <div class="flex gap-2">
+                    <div class="flex flex-col sm:flex-row gap-2">
                         <span class="bg-gray-100 px-4 py-2 rounded border">+212</span>
-                        <input type="tel" name="phone" required class="w-full border px-4 py-2 rounded focus:outline-none" placeholder="0650-123456">
+                        <input type="tel" name="phone" required class="w-full border px-4 py-2 rounded focus:outline-none" placeholder="650-123456">
                     </div>
                 </div>
+
                 <h2 class="text-xl font-semibold pt-6">🚚 Adresse de livraison</h2>
-                <div class="grid grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block mb-1">Prénom *</label>
                         <input type="text" name="first_name" class="w-full border px-3 py-2 rounded" required>
@@ -72,11 +84,11 @@
                         <label class="block mb-1">Nom *</label>
                         <input type="text" name="last_name" class="w-full border px-3 py-2 rounded" required>
                     </div>
-                    <div class="col-span-2">
+                    <div class="sm:col-span-2">
                         <label class="block mb-1">Adresse *</label>
                         <input type="text" name="address" class="w-full border px-3 py-2 rounded" required>
                     </div>
-                    <div class="col-span-2">
+                    <div class="sm:col-span-2">
                         <label class="block mb-1">Appartement (optionnel)</label>
                         <input type="text" name="appartement" class="w-full border px-3 py-2 rounded">
                     </div>
@@ -107,6 +119,7 @@
                         </select>
                     </div>
                 </div>
+
                 <div class="pt-4">
                     <h2 class="text-xl font-semibold mb-2">🚛 Mode de livraison</h2>
                     <label class="flex items-center space-x-2">
@@ -114,6 +127,7 @@
                         <span>Livraison à votre maison</span>
                     </label>
                 </div>
+
                 <div class="pt-4">
                     <h2 class="text-xl font-semibold mb-2">💳 Mode de paiement</h2>
                     <label class="flex items-center space-x-2">
@@ -121,12 +135,13 @@
                         <span>Paiement à la livraison</span>
                     </label>
                 </div>
+
                 <div class="pt-6">
                     <button type="submit" class="w-full bg-green-600 text-white font-bold py-3 rounded hover:bg-green-700 transition">
                         Commander maintenant
                     </button>
                 </div>
-            </form>
-        </div>
+        </form>
     </div>
+</div>
 @endsection

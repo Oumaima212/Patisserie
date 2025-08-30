@@ -40,8 +40,10 @@
                         <!-- Icônes -->
                         <div class="flex items-center space-x-4">
                             <!-- Recherche -->
+                        <form method="GET" action="{{ route('product.search') }}">
                             <div class="relative">
-                                <button @click="searchOpen = !searchOpen" class="text-gray-400 hover:text-gray-600">
+                                <button @click="searchOpen = !searchOpen" type="button" class="text-gray-400 hover:text-gray-600">
+                                    <!-- Icone de recherche -->
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0a7 7 0 11-9.9-9.9 7 7 0 019.9 9.9z" />
                                     </svg>
@@ -49,24 +51,25 @@
 
                                 <div x-show="searchOpen" @click.away="searchOpen = false"
                                     class="absolute right-0 mt-2 w-64 bg-white shadow-lg rounded p-2 z-50">
-                                    <input type="text" placeholder="Recherche..."
+                                    <input type="text" name="q" placeholder="Recherche..."
                                         class="w-full border border-gray-300 rounded px-3 py-1 focus:outline-none focus:ring-2 focus:ring-blue-600" />
                                 </div>
                             </div>
-
+                        </form>
                             <!-- Panier -->
-                            <div class="relative">
-                                <button @click="cartOpen = !cartOpen" class="text-gray-600 hover:text-blue-600 relative">
-                                    🛒
-                                    <span class="bg-red-600 text-white text-xs rounded-full px-1 absolute -top-2 -right-2">0</span>
-                                </button>
 
-                                <div x-show="cartOpen" @click.away="cartOpen = false"
-                                    class="absolute right-0 mt-2 w-64 bg-white shadow-lg rounded p-4 z-50">
-                                    <p>Ton panier est vide.</p>
-                                </div>
-                            </div>
-
+                            <button
+                                @click="$dispatch('cart-open')"
+                                class="text-gray-600 hover:text-blue-600 relative"
+                            >
+                                🛒
+                                <span
+                                    class="bg-blue-600 text-white text-xs rounded-full px-1 absolute -top-2 -right-2"
+                                    wire:poll.visible
+                                >
+                                    ({{ $count }})
+                                </span>
+                            </button>
                             <!-- btn menu mobile -->
                             <button @click="mobileMenu = !mobileMenu" class="md:hidden text-gray-600 hover:text-blue-600 focus:outline-none">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"

@@ -50,55 +50,87 @@
             {{-- Prix --}}
             <p class="text-blue-900 font-bold text-xl mb-6">{{ $product->price }} Dhs</p>
 
-            {{-- Variations --}}
             @if($product->variations)
-                    @php
-                        $variations = $product->variations;
-                    @endphp
+                @php
+                    $variations = $product->variations;
+                @endphp
 
-                    {{-- Couleurs --}}
-                    @if(!empty($variations['color']))
-                        <p class="text-sm text-gray-700 mb-2">Couleurs :<br>
-                            @foreach($variations['color'] as $color)
-                                <span class="inline-block w-5 h-5 mt-3 rounded-full mx-1 border" style="background-color: {{ $color }}"></span>
-                            @endforeach
-                        </p>
-                    @endif
+                {{-- Couleurs --}}
+                @if(!empty($variations['color']))
+                    <p class="text-sm text-gray-700 mb-2">Couleurs :<br>
+                        @foreach($variations['color'] as $color)
+                            <label class="cursor-pointer">
+                                <input
+                                    type="radio"
+                                    name="color"
+                                    value="{{ $color }}"
+                                    x-model="color"
+                                    class="hidden peer"
+                                    required
+                                />
+                                <span
+                                    class="inline-block w-5 h-5 mt-3 rounded-full mx-1 border peer-checked:ring-2 peer-checked:ring-blue-900"
+                                    style="background-color: {{ $color }};"
+                                ></span>
+                            </label>
+                        @endforeach
+                    </p>
+                @endif
 
-                    {{-- Tailles --}}
-                    @if(!empty($variations['size']))
-                        <p class="text-sm text-gray-700 mb-4">Tailles :<br>
-                            @foreach($variations['size'] as $size)
-                                <span class="inline-block border px-2 py-0.5 mx-1 text-xs mt-3">{{ $size }}</span>
-                            @endforeach
-                        </p>
-                    @endif
+                {{-- Tailles --}}
+                @if(!empty($variations['size']))
+                    <p class="text-sm text-gray-700 mb-4">Tailles :<br>
+                        @foreach($variations['size'] as $size)
+                            <label class="cursor-pointer">
+                                <input
+                                    type="radio"
+                                    name="size"
+                                    value="{{ $size }}"
+                                    x-model="size"
+                                    class="hidden peer"
+                                    required
+                                />
+                                <span
+                                    class="inline-block border px-2 py-0.5 mx-1 text-xs mt-3 peer-checked:bg-blue-900 peer-checked:text-white"
+                                >
+                                    {{ $size }}
+                                </span>
+                            </label>
+                        @endforeach
+                    </p>
+                @endif
             @endif
+
             <!-- Quantité + Ajouter au panier -->
             <div class="flex items-center gap-4 mb-4">
                 <div class="flex items-center border rounded overflow-hidden">
                     <button type="button" @click="decreaseQty()" class="px-3 py-1 bg-gray-200">-</button>
-                    <input type="number" x-model="quantity" min="1" class="w-12 text-center border-x">
+                    <input type="number" x-model="quantity" min="1" name="quantity" class="w-12 text-center border-x">
                     <button type="button" @click="increaseQty()" class="px-3 py-1 bg-gray-200">+</button>
                 </div>
 
-                <a href="#" class="bg-black text-white px-6 py-2 rounded hover:bg-blue-700 transition">
-                    Ajouter au panier
-                </a>
+            @livewire('add-to-cart', ['product' => $product])
+
             </div>
 
             <!-- Acheter maintenant -->
-            <a href="{{ route('checkout') }}" class="bg-blue-900 text-white px-20 py-2 rounded hover:bg-black transition w-fit">
-                Acheter maintenant
-            </a>
+            <form action="{{ route('checkout', $product->id) }}" method="GET">
+                <input type="hidden" name="quantity" x-model="quantity">
+                <input type="hidden" name="color" x-model="color">
+                <input type="hidden" name="size" x-model="size">
+
+                <button type="submit" class="bg-blue-900 text-white px-20 py-2 rounded hover:bg-black transition w-fit">
+                    Acheter maintenant
+                </button>
+            </form>
+
+
+
 
              {{-- Long Description --}}
             @if(!empty($product->long_description))
                 <p class="mb-6 mt-5 text-gray-600 leading-relaxed"><span class="mb-3 text-gray-700 font-semibold">Description:</span> <br>{{ $product->long_description }}</p>
             @endif
-
-
-
         </div>
 
 
@@ -186,16 +218,32 @@
 <!-- Alpine.js -->
 <script>
     function productComponent() {
+    return {
+        quantity: 1,
+        color: null,
+        size: null,
+        mainImage: '{{ asset($product->image) }}',
+        increaseQty() {
+            this.quantity++;
+        },
+        decreaseQty() {
+            if (this.quantity > 1) this.quantity--;
+        },
+    };
+}
+
+
+    function cartComponent() {
         return {
-            quantity: 1,
-            mainImage: '{{ asset($product->image) }}',
-            increaseQty() {
-                this.quantity++;
+            cartOpen: false,
+            cart: [],
+            addToCart(product) {
+                this.cart.push(product);
             },
-            decreaseQty() {
-                if (this.quantity > 1) this.quantity--;
+            get cartCount() {
+                return this.cart.length;
             }
-        };
+        }
     }
 </script>
 
